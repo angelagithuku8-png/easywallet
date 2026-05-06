@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1019357964759",
+    "project_id": "easywallet-42e52",
+    "storage_bucket": "easywallet-42e52.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1019357964759:android:6eeac3f69eec9965df0392",
+        "android_client_info": {
+          "package_name": "com.chelsea.transactions"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVPR_Wsy2b5IjamRJF9H1yGj6divDmuBQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

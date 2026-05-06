@@ -1,6 +1,8 @@
 package com.chelsea.transactions.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -25,39 +27,59 @@ fun TransactionSummary(transactions: List<Transaction>, currentUserId: String) {
         .filter { it.senderId == currentUserId }
         .sumOf { it.amount }
 
-    Card(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "Activity Summary", style = MaterialTheme.typography.titleSmall)
-            Spacer(modifier = Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                SummaryItem(label = "Received", amount = totalReceived, color = Color(0xFF4CAF50))
-                SummaryItem(label = "Sent", amount = totalSent, color = Color(0xFFF44336))
-            }
-        }
+        SummaryCard(
+            label = "Received",
+            amount = totalReceived,
+            color = Color(0xFF4CAF50),
+            containerColor = Color(0xFFE8F5E9),
+            modifier = Modifier.weight(1f)
+        )
+        SummaryCard(
+            label = "Sent",
+            amount = totalSent,
+            color = Color(0xFFE91E63),
+            containerColor = Color(0xFFFCE4EC),
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
 @Composable
-fun SummaryItem(label: String, amount: Double, color: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = label, style = MaterialTheme.typography.bodySmall)
-        Text(
-            text = "$${String.format(Locale.getDefault(), "%.2f", amount)}",
-            style = MaterialTheme.typography.titleMedium,
-            color = color,
-            fontWeight = FontWeight.Bold
-        )
+fun SummaryCard(
+    label: String,
+    amount: Double,
+    color: Color,
+    containerColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.Start
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                color = color.copy(alpha = 0.7f),
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "KES ${String.format(Locale.getDefault(), "%,.0f", amount)}",
+                style = MaterialTheme.typography.titleMedium,
+                color = color,
+                fontWeight = FontWeight.ExtraBold
+            )
+        }
     }
 }
